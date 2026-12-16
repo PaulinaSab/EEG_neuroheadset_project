@@ -1,0 +1,196 @@
+{
+  "feature_set": "lasso_20",
+  "selected_features": [
+    "P7_kurtosis",
+    "F7_skew",
+    "FC6_skew",
+    "AF4_alpha",
+    "P7_skew",
+    "P8_alpha",
+    "T8_mobility",
+    "AF3_log_std",
+    "AF3_kurtosis",
+    "FC5_alpha",
+    "O1_kurtosis",
+    "T7_kurtosis",
+    "F3_kurtosis",
+    "F3_complexity",
+    "F4_kurtosis",
+    "F3_mobility",
+    "T8_kurtosis",
+    "F3_alpha",
+    "P8_log_std",
+    "AF3_mobility"
+  ],
+  "lasso_selection_frequencies": {
+    "P7_kurtosis": 1.0,
+    "F7_skew": 0.9,
+    "FC6_skew": 0.8333333333333334,
+    "AF4_alpha": 0.7666666666666667,
+    "P7_skew": 0.7333333333333333,
+    "P8_alpha": 0.7,
+    "T8_mobility": 0.7,
+    "AF3_log_std": 0.6666666666666666,
+    "AF3_kurtosis": 0.6666666666666666,
+    "FC5_alpha": 0.5666666666666667,
+    "O1_kurtosis": 0.5333333333333333,
+    "T7_kurtosis": 0.5,
+    "F3_kurtosis": 0.4666666666666667,
+    "F3_complexity": 0.4666666666666667,
+    "F4_kurtosis": 0.4666666666666667,
+    "F3_mobility": 0.43333333333333335,
+    "T8_kurtosis": 0.43333333333333335,
+    "F3_alpha": 0.43333333333333335,
+    "P8_log_std": 0.4,
+    "AF3_mobility": 0.36666666666666664
+  },
+  "channels": [
+    "AF3",
+    "F7",
+    "F3",
+    "FC5",
+    "T7",
+    "P7",
+    "O1",
+    "O2",
+    "P8",
+    "T8",
+    "FC6",
+    "F4",
+    "F8",
+    "AF4"
+  ],
+  "sampling_rate_hz": 128,
+  "window_size": 128,
+  "step_size": 64,
+  "class_labels": {
+    "0": "open",
+    "1": "closed"
+  },
+  "best_model": "svm",
+  "ica_file": "ica-ica.fif",
+  "test_data_file": "data/test_data.csv",
+  "split_summary": {
+    "total_windows": 185,
+    "total_blocks": 31,
+    "train_windows": 124,
+    "test_windows": 53,
+    "purged_windows": 8,
+    "test_raw_rows": 4032
+  },
+  "models": {
+    "logreg": {
+      "title": "Logistic Regression",
+      "model_file": "logreg.joblib",
+      "best_params": {
+        "C": 0.11051169867414555
+      },
+      "threshold": 0.5022890819382326,
+      "metrics": {
+        "train_auc": 0.958510956154775,
+        "validation_auc": 0.7673714369366542,
+        "validation_kappa": 0.41814389989572465,
+        "validation_balanced_accuracy": 0.709508881922675,
+        "test_auc": 0.8014492753623188,
+        "test_accuracy": 0.6981132075471698,
+        "test_kappa": 0.4094707520891364,
+        "test_f1": 0.7037037037037037
+      }
+    },
+    "svm": {
+      "title": "SVM (RBF)",
+      "model_file": "svm.joblib",
+      "best_params": {
+        "C": 0.14304501454260873,
+        "gamma": 0.015456494931621734
+      },
+      "threshold": 0.4762077293834014,
+      "metrics": {
+        "train_auc": 0.949749844425487,
+        "validation_auc": 0.7730833176485351,
+        "validation_kappa": 0.4504692387904067,
+        "validation_balanced_accuracy": 0.7257053291536051,
+        "test_auc": 0.7652173913043478,
+        "test_accuracy": 0.660377358490566,
+        "test_kappa": 0.3420689655172414,
+        "test_f1": 0.6785714285714286
+      }
+    },
+    "knn": {
+      "title": "k-NN",
+      "model_file": "knn.joblib",
+      "best_params": {
+        "n_neighbors": 4
+      },
+      "threshold": 0.5,
+      "metrics": {
+        "train_auc": 0.9345428994143804,
+        "validation_auc": 0.7530211535646317,
+        "validation_kappa": 0.3768041237113402,
+        "validation_balanced_accuracy": 0.6909613375130617,
+        "test_auc": 0.5760869565217391,
+        "test_accuracy": 0.5471698113207547,
+        "test_kappa": 0.12275862068965526,
+        "test_f1": 0.5714285714285714
+      }
+    },
+    "tree": {
+      "title": "Decision Tree",
+      "model_file": "tree.joblib",
+      "best_params": {
+        "max_depth": 5,
+        "min_samples_leaf": 5
+      },
+      "threshold": 0.16666666666666666,
+      "metrics": {
+        "train_auc": 0.9645942802154552,
+        "validation_auc": 0.5778666583014408,
+        "validation_kappa": 0.1318737270875764,
+        "validation_balanced_accuracy": 0.5676593521421107,
+        "test_auc": 0.5398550724637681,
+        "test_accuracy": 0.5660377358490566,
+        "test_kappa": 0.13851590106007072,
+        "test_f1": 0.5490196078431373
+      }
+    },
+    "rf": {
+      "title": "Random Forest",
+      "model_file": "rf.joblib",
+      "best_params": {
+        "max_features": 1,
+        "min_samples_leaf": 3
+      },
+      "threshold": 0.49724088134088124,
+      "metrics": {
+        "train_auc": 0.9996101364522417,
+        "validation_auc": 0.7477142020620281,
+        "validation_kappa": 0.44350580781414994,
+        "validation_balanced_accuracy": 0.719435736677116,
+        "test_auc": 0.7347826086956522,
+        "test_accuracy": 0.7169811320754716,
+        "test_kappa": 0.4381625441696113,
+        "test_f1": 0.7058823529411765
+      }
+    },
+    "hgb": {
+      "title": "Histogram Gradient Boosting",
+      "model_file": "hgb.joblib",
+      "best_params": {
+        "learning_rate": 0.2911342267253503,
+        "max_iter": 414,
+        "max_depth": 3
+      },
+      "threshold": 0.5555816250443004,
+      "metrics": {
+        "train_auc": 1.0,
+        "validation_auc": 0.671892318631449,
+        "validation_kappa": 0.2798310454065469,
+        "validation_balanced_accuracy": 0.6384535005224661,
+        "test_auc": 0.7376811594202899,
+        "test_accuracy": 0.6981132075471698,
+        "test_kappa": 0.3977272727272727,
+        "test_f1": 0.68
+      }
+    }
+  }
+}
